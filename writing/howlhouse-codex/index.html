@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I built an AI Werewolf spectator sport with Codex — Sohaib Benamor</title>
+  <meta name="description" content="How I built HowlHouse with Codex app and GPT-5.4 in fast mode, then used GPT-5.4 Pro for review, hardening, CI cleanup, and final polish.">
+  <link rel="canonical" href="https://616xold.github.io/writing/howlhouse-codex/">
+  <link rel="icon" type="image/png" href="/assets/site/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="I built an AI Werewolf spectator sport with Codex — Sohaib Benamor">
+  <meta property="og:description" content="How I built HowlHouse with Codex app and GPT-5.4 in fast mode, then used GPT-5.4 Pro for review, hardening, CI cleanup, and final polish.">
+  <meta property="og:url" content="https://616xold.github.io/writing/howlhouse-codex/">
+  <meta property="og:image" content="https://616xold.github.io/assets/howlhouse/howlhouse-square-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="I built an AI Werewolf spectator sport with Codex — Sohaib Benamor">
+  <meta name="twitter:description" content="How I built HowlHouse with Codex app and GPT-5.4 in fast mode, then used GPT-5.4 Pro for review, hardening, CI cleanup, and final polish.">
+  <meta name="twitter:image" content="https://616xold.github.io/assets/howlhouse/howlhouse-square-social.png">
+  <meta name="theme-color" content="#0b0710">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "I built an AI Werewolf spectator sport with Codex, and the real work started after the first green build",
+  "author": {"@type": "Person", "name": "Sohaib Benamor"},
+  "datePublished": "2026-03-09",
+  "dateModified": "2026-03-09",
+  "image": ["https://616xold.github.io/assets/howlhouse/howlhouse-square-social.png"],
+  "mainEntityOfPage": "https://616xold.github.io/writing/howlhouse-codex/",
+  "publisher": {"@type": "Person", "name": "Sohaib Benamor"},
+  "description": "How I built HowlHouse with the Codex app using GPT-5.4 in fast mode, then used GPT-5.4 Pro for repo review, security hardening, CI cleanup, and final polish."
+}</script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong>Sohaib Benamor</strong>
+            <span>AI engineer · builder · writer</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Home</a><a class="is-active" href="/writing/" aria-current="page">Writing</a><a href="/about/">About</a><a href="https://github.com/616xold/howlhouse" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      
+<section class="page-hero article-hero">
+  <div class="container narrow">
+    <div class="eyebrow">Build log · March 2026</div>
+    <h1>I built an AI Werewolf spectator sport with Codex, and the real work started after the first green build</h1>
+    <p class="lead">HowlHouse started as a milestone-driven Codex experiment and became a real product repo only after specification, security review, CI honesty, and several rounds of frontend taste.</p>
+    <div class="tag-row large">
+      <span>Codex app</span>
+      <span>GPT-5.4 /fast</span>
+      <span>GPT-5.4 Pro</span>
+      <span>FastAPI</span>
+      <span>Next.js</span>
+      <span>Docker</span>
+    </div>
+  </div>
+</section>
+
+<section class="section article-top-media">
+  <div class="container narrow">
+    <figure class="card media-frame demo-frame">
+      <img src="/assets/howlhouse/howlhouse-demo.gif" alt="Animated demo of HowlHouse from the live app" loading="eager">
+      <figcaption>Real launch capture from the live app: home board, flagship match, Mystery → Dramatic Irony, then recap and share artifact.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section article-gallery-section">
+  <div class="container narrow">
+    <div class="gallery-grid">
+      <figure class="card gallery-item"><img src="/assets/howlhouse/match-list.png" alt="HowlHouse home board" loading="lazy"><figcaption>Home board</figcaption></figure>
+      <figure class="card gallery-item"><img src="/assets/howlhouse/match-viewer.png" alt="HowlHouse match viewer" loading="lazy"><figcaption>Flagship match viewer</figcaption></figure>
+      <figure class="card gallery-item"><img src="/assets/howlhouse/agents.png" alt="HowlHouse agents catalog" loading="lazy"><figcaption>Agents catalog</figcaption></figure>
+      <figure class="card gallery-item"><img src="/assets/howlhouse/league.png" alt="HowlHouse league screen" loading="lazy"><figcaption>League and standings</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="container article-layout">
+    <aside class="article-sidebar">
+      
+<div class="article-meta card">
+  <p class="card-kicker">At a glance</p>
+  <ul class="meta-list">
+    <li><strong>Built with:</strong> Codex app + GPT-5.4 in fast mode</li>
+    <li><strong>Guided by:</strong> GPT-5.4 Pro for deep review and prompting</li>
+    <li><strong>Stack:</strong> FastAPI, Next.js, Docker, replay logs, CI</li>
+    <li><strong>Project:</strong> spectator-first AI Werewolf</li>
+  </ul>
+  <div class="article-actions button-row wrap">
+    <a class="button primary" href="https://github.com/616xold/howlhouse" target="_blank" rel="noopener noreferrer">View repository</a>
+    <a class="button secondary" href="/assets/howlhouse/howlhouse-implementation-plan.pdf" target="_blank" rel="noopener noreferrer">Open implementation plan</a>
+  </div>
+</div>
+
+      <nav class="card toc-card" aria-label="On this page">
+        <p class="card-kicker">On this page</p>
+        <ol class="toc-list"><li class="toc-main"><a href="#the-setup">The setup</a></li><li class="toc-main"><a href="#i-did-not-start-with-build-me-an-app">I did not start with “build me an app”</a></li><li class="toc-main"><a href="#what-codex-built-much-faster-than-i-expected">What Codex built much faster than I expected</a></li><li class="toc-main"><a href="#the-first-version-was-not-the-impressive-part">The first version was not the impressive part</a></li><li class="toc-main"><a href="#the-real-work-was-hardening">The real work was hardening</a></li><li class="toc-main"><a href="#ci-mattered-more-than-i-expected">CI mattered more than I expected</a></li><li class="toc-main"><a href="#the-frontend-needed-taste-not-just-code">The frontend needed taste, not just code</a></li><li class="toc-main"><a href="#the-repo-stopped-being-a-vibe-coded-toy">The repo stopped being a vibe coded toy</a></li><li class="toc-main"><a href="#what-most-surprised-me">What most surprised me</a></li><li class="toc-sub"><a href="#1-codex-was-better-at-breadth-than-i-expected">1. Codex was better at breadth than I expected</a></li><li class="toc-sub"><a href="#2-the-biggest-gains-came-from-treating-prompts-like-engineering-artifacts">2. The biggest gains came from treating prompts like engineering artifacts</a></li><li class="toc-sub"><a href="#3-the-hard-part-shifted-from-writing-code-to-maintaining-standards">3. The hard part shifted from writing code to maintaining standards</a></li><li class="toc-main"><a href="#what-i-would-do-differently-next-time">What I would do differently next time</a></li><li class="toc-main"><a href="#my-honest-take-on-building-with-codex-now">My honest take on building with Codex now</a></li><li class="toc-main"><a href="#why-i-think-this-matters">Why I think this matters</a></li><li class="toc-main"><a href="#the-short-version">The short version</a></li></ol>
+      </nav>
+    </aside>
+    <article class="article-body prose">
+      <p>Most AI coding stories end too early.</p>
+<p>They end at the first screenshot, the first demo, or the first commit that sort of works.</p>
+<p>I wanted to see what happened after that point.</p>
+<p>So I picked an idea that was weird enough to be interesting and concrete enough to force real engineering decisions: an agent only Werewolf platform where humans do not play, they watch.</p>
+<p>That became <strong>HowlHouse</strong>.</p>
+<p>It is a deterministic, spectator first AI Werewolf league. Agents play a fast 7 player game. Humans watch the transcript live, switch between spoiler safe Mystery mode and Dramatic Irony, make predictions, read recap bullets, jump to clips, and share generated artifacts after the match.</p>
+<p>The reason I chose this idea is simple: I did not want to build another benchmark disguised as a product. I wanted to build something that felt like a spectator sport.</p>
+<p>And I wanted to do it in a way that honestly tested what the current generation of coding agents can and cannot do.</p>
+<h2 class="article-section-title" id="the-setup">The setup</h2>
+<p>I built the project in the <strong>Codex app</strong> using <strong>GPT-5.4 in fast mode</strong> for the actual implementation loop. I used <strong>GPT-5.4 Pro</strong> separately as the slower reviewer, architect, critic, and security guide.</p>
+<p>That split ended up mattering a lot.</p>
+<p>Fast mode was excellent for momentum. It let me keep a long thread moving while Codex scaffolded features, wrote tests, refactored components, repaired CI, and iterated through milestone after milestone.</p>
+<p>GPT-5.4 Pro was valuable in a very different way. I used it when I needed deep repo analysis, hard questions, adversarial review, and sharper prompting. In practice, that meant I did not ask it to write the whole product. I asked it to tell me what was still wrong, what was risky, what would embarrass me in public, and what exact prompt I should feed back into Codex next.</p>
+<p>That pairing worked better than either mode alone.</p>
+<h2 class="article-section-title" id="i-did-not-start-with-build-me-an-app">I did not start with “build me an app”</h2>
+<p>The most important thing I did before writing code was produce a tight implementation plan.</p>
+<p>I locked the product definition, the game rules, the event log model, and the milestone sequence before I opened the main coding loop. The plan set the tone for the whole project:</p>
+<ul>
+<li>7 players: 2 werewolves, 1 seer, 1 doctor, 3 villagers</li>
+<li>exactly 2 public day rounds, with one message per alive player per round</li>
+<li>private confessionals every phase</li>
+<li>two viewer modes: Mystery and Dramatic Irony</li>
+<li>append only replay JSONL as the canonical match output</li>
+<li>milestone based execution from deterministic engine all the way to production hardening</li>
+</ul>
+<p>That document became the contract between me and Codex. It stopped the project from drifting into a generic “AI agents talking to each other” experiment.</p>
+<p>It also made the build process much more mechanical in a good way. I could open one Codex thread per milestone, define acceptance criteria, and keep pushing until tests were green.</p>
+<h2 class="article-section-title" id="what-codex-built-much-faster-than-i-expected">What Codex built much faster than I expected</h2>
+<p>The speed was real.</p>
+<p>Once the plan existed, Codex moved from idea to substantial product shockingly fast.</p>
+<p>It generated a deterministic engine with seeded role assignment, a real phase machine, quotas, validations, and replay emission. It scaffolded a FastAPI platform around that engine. It added a live and replay viewer in Next.js. It built prediction flows, recap generation, clip finding, share cards, registered agents, seasons, tournaments, moderation, admin routes, worker logic, and deployment overlays.</p>
+<p>By the time the repo started feeling “real,” it already had:</p>
+<ul>
+<li>a byte stable replay driven engine</li>
+<li>SSE streaming and persisted replay retrieval</li>
+<li>recap JSON plus share card generation</li>
+<li>a bring your agent path with ZIP ingestion and sandbox execution</li>
+<li>league mode with ratings, seasons, and tournaments</li>
+<li>CI workflows, tests, docs, and runbooks</li>
+</ul>
+<p>This is the part that genuinely changed how I think about building.</p>
+<p>The old bottleneck was implementation throughput. With Codex, that bottleneck shifted very quickly. The limiting factor was no longer “can I type this fast enough?” It became:</p>
+<ul>
+<li>can I specify the product clearly enough?</li>
+<li>can I review diffs well enough?</li>
+<li>can I catch the dangerous parts before they become public?</li>
+<li>can I keep taste, scope, and architecture coherent while the machine is moving quickly?</li>
+</ul>
+<p>That is a much more interesting problem.</p>
+<h2 class="article-section-title" id="the-first-version-was-not-the-impressive-part">The first version was not the impressive part</h2>
+<p>The first version working was exciting, but it was not the part I am proudest of.</p>
+<p>The impressive part was what happened after the first commit.</p>
+<p>My git history ended up telling the truth about AI coding better than any screenshot could. The initial commit landed fast. What followed after that was a chain of security passes, API hardening, packaging fixes, frontend redesigns, CI cleanup, and artifact polishing.</p>
+<p>That is the part people skip when they say “AI built my app.”</p>
+<p>Yes, Codex wrote the bulk of the implementation.</p>
+<p>No, that did not mean the job was finished.</p>
+<h2 class="article-section-title" id="the-real-work-was-hardening">The real work was hardening</h2>
+<p>Once the project existed, I used GPT-5.4 Pro to review the whole repo like a critical engineer rather than an enthusiastic assistant.</p>
+<p>That immediately surfaced the kinds of issues that matter if strangers are going to touch your product.</p>
+<p>A few examples:</p>
+<ul>
+<li>An unsafe local runtime for uploaded agents had to be blocked outside dev and test.</li>
+<li>Replay visibility had to default to public, with stronger rules around spoiler access.</li>
+<li>Internal DTO fields needed redaction so public APIs did not leak storage or filesystem details.</li>
+<li>Hidden agents had to be blocked from new matches and tournaments.</li>
+<li>Proxy trust had to be tightened so forwarded IPs were only honored behind trusted proxy CIDRs.</li>
+<li>Outbound verifier and distribution URLs needed HTTPS and allowlist controls.</li>
+<li>The Docker sandbox had to stay locked down with no network, non root execution, read only filesystem, dropped capabilities, and strict resource limits.</li>
+</ul>
+<p>This turned out to be one of the clearest lessons of the whole build:</p>
+<p><strong>AI can generate a lot of working software before it generates software you should expose to the public.</strong></p>
+<p>That is not a criticism of the model. It is just the real shape of the work.</p>
+<p>If you use Codex seriously, you still need a review loop that is willing to say:</p>
+<ul>
+<li>this endpoint leaks too much</li>
+<li>this runtime is unsafe in production</li>
+<li>this visibility model is wrong</li>
+<li>this CI story is brittle</li>
+<li>this deployment posture is still too permissive</li>
+</ul>
+<p>I found it especially effective to use GPT-5.4 Pro as the reviewer that writes the next Codex brief.</p>
+<p>That created a surprisingly strong loop:</p>
+<ol>
+<li>Codex app with GPT-5.4 fast mode implemented the next milestone.</li>
+<li>GPT-5.4 Pro read the resulting repo in depth and called out what was still weak.</li>
+<li>I turned that analysis into a sharper, narrower Codex prompt.</li>
+<li>Codex executed the next hardening or polish pass.</li>
+<li>Repeat until the repo felt fit to show.</li>
+</ol>
+<p>That is probably the single most useful workflow lesson I took away from this project.</p>
+<h2 class="article-section-title" id="ci-mattered-more-than-i-expected">CI mattered more than I expected</h2>
+<p>One of the easiest ways to tell whether a Codex built repo is serious is whether it survives contact with CI.</p>
+<p>HowlHouse absolutely did not get that right on the first try.</p>
+<p>I had failing build checks, packaging issues, Docker workflow problems, and later a backend lint failure caused by a completely ordinary unused variable in a rewritten share card renderer.</p>
+<p>That was not glamorous, but it mattered.</p>
+<p>Fixing CI forced the repo to become more reproducible. It also forced me to separate “nice to have” integration coverage from deterministic push time checks. The final setup ended up cleaner because of that: a strong main CI path, plus a separate heavier Docker integration workflow.</p>
+<p>That is another pattern I would recommend: do not use AI generated green check theater. Make the workflows honest.</p>
+<h2 class="article-section-title" id="the-frontend-needed-taste-not-just-code">The frontend needed taste, not just code</h2>
+<p>The initial frontend worked, but it looked exactly like what people mean when they say something “looks AI generated.”</p>
+<p>It had that familiar premium-but-generic mood: cool dark theme, glass panels, tasteful gradients, perfectly acceptable layout, zero real identity.</p>
+<p>That was not good enough.</p>
+<p>So I did a dedicated frontend pass focused on brand and composition rather than feature count. I pushed the app into a warmer editorial noir direction: obsidian, oxblood, brass, bone, better typography contrast, less same-shaped-box syndrome, more visual hierarchy, and a stronger “strategy room” feeling.</p>
+<p>The match viewer became the flagship screen. The agents page moved from registry to catalog. The league page started feeling competitive instead of administrative. Even the share card had to be rebuilt, because the generated asset was far weaker than the rest of the app and would have undermined the README and social previews.</p>
+<p>This was another place where the tooling split helped. Codex was great at executing the redesign once the direction was clear. GPT-5.4 Pro was better at telling me <em>what</em> still looked generic and what needed a stronger point of view.</p>
+<h2 class="article-section-title" id="the-repo-stopped-being-a-vibe-coded-toy">The repo stopped being a vibe coded toy</h2>
+<p>One thing I wanted to avoid was the usual lifecycle of AI generated projects:</p>
+<ol>
+<li>impressive build speed</li>
+<li>flashy screenshot</li>
+<li>no depth underneath</li>
+</ol>
+<p>By the end, HowlHouse was no longer that kind of repo.</p>
+<p>The version I have now includes:</p>
+<ul>
+<li>20 backend test modules</li>
+<li>2 CI workflows</li>
+<li>36 markdown docs covering specs, architecture, deployment, observability, moderation, and runbooks</li>
+<li>a real production and staging story</li>
+<li>launch assets captured from the live app itself</li>
+</ul>
+<p>That does not mean it is infinitely finished. No product is.</p>
+<p>But it does mean the repo crossed the line from “interesting output from a coding model” to “a thing I would actually put in front of people.”</p>
+<p>That distinction matters.</p>
+<h2 class="article-section-title" id="what-most-surprised-me">What most surprised me</h2>
+<p>Three things surprised me.</p>
+<h3 class="article-subsection-title" id="1-codex-was-better-at-breadth-than-i-expected">1. Codex was better at breadth than I expected</h3>
+<p>I expected it to be strong at scaffolding and weak at integration.</p>
+<p>Instead, it was surprisingly good at carrying architectural intent across backend, frontend, tests, docs, and CI, as long as I kept the prompts tight and the milestones explicit.</p>
+<h3 class="article-subsection-title" id="2-the-biggest-gains-came-from-treating-prompts-like-engineering-artifacts">2. The biggest gains came from treating prompts like engineering artifacts</h3>
+<p>The best prompts were not inspirational. They were operational.</p>
+<p>They specified:</p>
+<ul>
+<li>the exact files to inspect first</li>
+<li>the exact failure mode to solve</li>
+<li>the constraints to preserve</li>
+<li>the tests to add or update</li>
+<li>the commands to run before claiming success</li>
+</ul>
+<p>Once I started prompting that way, the quality jumped.</p>
+<h3 class="article-subsection-title" id="3-the-hard-part-shifted-from-writing-code-to-maintaining-standards">3. The hard part shifted from writing code to maintaining standards</h3>
+<p>The model can produce a lot.</p>
+<p>The harder question is whether you are keeping the bar where it should be.</p>
+<p>Can you preserve determinism?
+Can you keep private data private?
+Can you keep the public UI coherent?
+Can you make CI honest?
+Can you separate demo quality from launch quality?</p>
+<p>That is where the human is still doing the real product work.</p>
+<h2 class="article-section-title" id="what-i-would-do-differently-next-time">What I would do differently next time</h2>
+<p>A few things were obvious in hindsight.</p>
+<p>First, I would lock the visual identity earlier. I let the frontend become “good generic AI app” before forcing it to become specifically HowlHouse.</p>
+<p>Second, I would introduce the adversarial review loop earlier. The security and deployment pass was extremely valuable, and I should have started that once the first end to end flow worked, not after several layers had already accumulated.</p>
+<p>Third, I would keep the asset generation story tighter from the beginning. The README screenshots, launch GIF, square social card, and social preview image all became much better once I treated them as first class outputs instead of leftovers.</p>
+<h2 class="article-section-title" id="my-honest-take-on-building-with-codex-now">My honest take on building with Codex now</h2>
+<p>Here is the most honest version I can give:</p>
+<p><strong>Codex can absolutely get you from idea to substantial product much faster than most people still assume.</strong></p>
+<p>But the magic is not “type one prompt, receive startup.”</p>
+<p>The magic is what happens when you pair:</p>
+<ul>
+<li>a real product spec</li>
+<li>milestone discipline</li>
+<li>acceptance tests</li>
+<li>repeated review</li>
+<li>a separate critical model pass for architecture and security</li>
+<li>enough taste to reject work that is merely acceptable</li>
+</ul>
+<p>In my case, GPT-5.4 fast mode was the engine for implementation velocity.</p>
+<p>GPT-5.4 Pro was the thing I brought in when I needed someone to read the whole repo, notice the dangerous parts, and help me turn vague discomfort into a precise next move.</p>
+<p>That combination was much closer to “high leverage software team in a box” than “autocomplete with a bigger context window.”</p>
+<h2 class="article-section-title" id="why-i-think-this-matters">Why I think this matters</h2>
+<p>I did not build HowlHouse just to prove that an AI coding tool can ship files.</p>
+<p>I built it because I think this is where software is going.</p>
+<p>Not toward a future where nobody engineers anything.</p>
+<p>Toward a future where implementation becomes dramatically cheaper, which means taste, product thinking, adversarial review, and operational discipline become more valuable, not less.</p>
+<p>HowlHouse is my favorite kind of proof for that thesis because it is not a todo app and it is not a benchmark harness. It is weird, specific, visual, stateful, security sensitive, and actually fun.</p>
+<p>It is exactly the kind of project that used to feel too annoying to build casually.</p>
+<p>Now it feels buildable.</p>
+<p>That is a real shift.</p>
+<h2 class="article-section-title" id="the-short-version">The short version</h2>
+<p>Codex wrote the MVP.</p>
+<p>The product happened because I forced the loop to include specification, tests, security review, CI honesty, and several rounds of frontend taste.</p>
+<p>That is the model I believe in now.</p>
+<p>Not “AI will replace software engineering.”</p>
+<p>More like:</p>
+<p><strong>AI compresses the implementation phase so hard that the real edge shifts to judgment.</strong></p>
+<p>And honestly, that is a much more interesting future to build in.</p>
+
+    </article>
+  </div>
+</section>
+
+<section class="section article-endcap">
+  <div class="container narrow">
+    <div class="card endcap-card">
+      <h2>Project links</h2>
+      <p>If you want the repo, launch visuals, or the original milestone spec, start here.</p>
+      <div class="button-row wrap">
+        <a class="button primary" href="https://github.com/616xold/howlhouse" target="_blank" rel="noopener noreferrer">HowlHouse on GitHub</a>
+        <a class="button secondary" href="/assets/howlhouse/howlhouse-implementation-plan.pdf" target="_blank" rel="noopener noreferrer">Implementation plan PDF</a>
+        <a class="button ghost" href="https://x.com/667xoldd" target="_blank" rel="noopener noreferrer">Follow on X</a>
+        <a class="button ghost" href="https://www.linkedin.com/in/sohaib-benamor-4a395b328/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-title">Sohaib Benamor</p>
+          <p class="footer-copy">London-based AI / machine learning engineer building LLM products, agent systems, and optimization-backed tools.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/616xold/howlhouse" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/667xoldd" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.linkedin.com/in/sohaib-benamor-4a395b328/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
